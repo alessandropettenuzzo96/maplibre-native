@@ -42,9 +42,9 @@ layout (std140) uniform LinePatternDrawableUBO {
 };
 
 layout (std140) uniform LinePatternTilePropsUBO {
-    lowp vec4 u_pattern_from;
-    lowp vec4 u_pattern_to;
-    mediump vec4 u_scale;
+    highp vec4 u_pattern_from;
+    highp vec4 u_pattern_to;
+    highp vec4 u_scale;
     highp vec2 u_texsize;
     highp float u_fade;
     lowp float tileprops_pad1;
@@ -73,8 +73,8 @@ out float v_floorwidth;
 #pragma mapbox: define lowp float offset
 #pragma mapbox: define mediump float gapwidth
 #pragma mapbox: define mediump float width
-#pragma mapbox: define lowp vec4 pattern_from
-#pragma mapbox: define lowp vec4 pattern_to
+#pragma mapbox: define highp vec4 pattern_from
+#pragma mapbox: define highp vec4 pattern_to
 
 void main() {
     #pragma mapbox: initialize lowp float blur
@@ -82,8 +82,8 @@ void main() {
     #pragma mapbox: initialize lowp float offset
     #pragma mapbox: initialize mediump float gapwidth
     #pragma mapbox: initialize mediump float width
-    #pragma mapbox: initialize mediump vec4 pattern_from
-    #pragma mapbox: initialize mediump vec4 pattern_to
+    #pragma mapbox: initialize highp vec4 pattern_from
+    #pragma mapbox: initialize highp vec4 pattern_to
 
 #ifndef HAS_UNIFORM_u_width
     v_floorwidth = unpack_mix_vec2(a_width, u_floorwidth_t);

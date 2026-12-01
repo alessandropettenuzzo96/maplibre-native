@@ -52,9 +52,9 @@ layout (std140) uniform LinePatternDrawableUBO {
 };
 
 layout (std140) uniform LinePatternTilePropsUBO {
-    lowp vec4 u_pattern_from;
-    lowp vec4 u_pattern_to;
-    mediump vec4 u_scale;
+    highp vec4 u_pattern_from;
+    highp vec4 u_pattern_to;
+    highp vec4 u_scale;
     highp vec2 u_texsize;
     highp float u_fade;
     lowp float tileprops_pad1;
@@ -96,12 +96,12 @@ layout (location = 5) in mediump vec2 a_gapwidth;
 layout (location = 6) in mediump vec2 a_width;
 #endif
 #ifndef HAS_UNIFORM_u_pattern_from
-layout (location = 7) in lowp vec4 a_pattern_from;
-out lowp vec4 pattern_from;
+layout (location = 7) in highp vec4 a_pattern_from;
+out highp vec4 pattern_from;
 #endif
 #ifndef HAS_UNIFORM_u_pattern_to
-layout (location = 8) in lowp vec4 a_pattern_to;
-out lowp vec4 pattern_to;
+layout (location = 8) in highp vec4 a_pattern_to;
+out highp vec4 pattern_to;
 #endif
 
 void main() {
@@ -133,12 +133,12 @@ mediump float width = u_width;
     #ifndef HAS_UNIFORM_u_pattern_from
 pattern_from = a_pattern_from;
 #else
-mediump vec4 pattern_from = u_pattern_from;
+highp vec4 pattern_from = u_pattern_from;
 #endif
     #ifndef HAS_UNIFORM_u_pattern_to
 pattern_to = a_pattern_to;
 #else
-mediump vec4 pattern_to = u_pattern_to;
+highp vec4 pattern_to = u_pattern_to;
 #endif
 
 #ifndef HAS_UNIFORM_u_width
@@ -198,9 +198,9 @@ mediump vec4 pattern_to = u_pattern_to;
 }
 )";
     static constexpr const char* fragment = R"(layout (std140) uniform LinePatternTilePropsUBO {
-    lowp vec4 u_pattern_from;
-    lowp vec4 u_pattern_to;
-    mediump vec4 u_scale;
+    highp vec4 u_pattern_from;
+    highp vec4 u_pattern_to;
+    highp vec4 u_scale;
     highp vec2 u_texsize;
     highp float u_fade;
     lowp float tileprops_pad1;
@@ -222,15 +222,15 @@ uniform sampler2D u_image;
 
 in vec2 v_normal;
 in vec2 v_width2;
-in float v_linesofar;
+in highp float v_linesofar;
 in float v_gamma_scale;
-in float v_floorwidth;
+in highp float v_floorwidth;
 
 #ifndef HAS_UNIFORM_u_pattern_from
-in lowp vec4 pattern_from;
+in highp vec4 pattern_from;
 #endif
 #ifndef HAS_UNIFORM_u_pattern_to
-in lowp vec4 pattern_to;
+in highp vec4 pattern_to;
 #endif
 #ifndef HAS_UNIFORM_u_blur
 in lowp float blur;
@@ -241,10 +241,10 @@ in lowp float opacity;
 
 void main() {
     #ifdef HAS_UNIFORM_u_pattern_from
-mediump vec4 pattern_from = u_pattern_from;
+highp vec4 pattern_from = u_pattern_from;
 #endif
     #ifdef HAS_UNIFORM_u_pattern_to
-mediump vec4 pattern_to = u_pattern_to;
+highp vec4 pattern_to = u_pattern_to;
 #endif
 
     #ifdef HAS_UNIFORM_u_blur
@@ -254,24 +254,26 @@ lowp float blur = u_blur;
 lowp float opacity = u_opacity;
 #endif
 
-    vec2 pattern_tl_a = pattern_from.xy;
-    vec2 pattern_br_a = pattern_from.zw;
-    vec2 pattern_tl_b = pattern_to.xy;
-    vec2 pattern_br_b = pattern_to.zw;
+    // Everything down to the texture lookup is highp: a mediump float is often
+    // 16 bits, too few for a position in a large atlas.
+    highp vec2 pattern_tl_a = pattern_from.xy;
+    highp vec2 pattern_br_a = pattern_from.zw;
+    highp vec2 pattern_tl_b = pattern_to.xy;
+    highp vec2 pattern_br_b = pattern_to.zw;
 
-    float pixelRatio = u_scale.x;
-    float tileZoomRatio = u_scale.y;
-    float fromScale = u_scale.z;
-    float toScale = u_scale.w;
+    highp float pixelRatio = u_scale.x;
+    highp float tileZoomRatio = u_scale.y;
+    highp float fromScale = u_scale.z;
+    highp float toScale = u_scale.w;
 
-    vec2 display_size_a = vec2((pattern_br_a.x - pattern_tl_a.x) / pixelRatio, (pattern_br_a.y - pattern_tl_a.y) / pixelRatio);
-    vec2 display_size_b = vec2((pattern_br_b.x - pattern_tl_b.x) / pixelRatio, (pattern_br_b.y - pattern_tl_b.y) / pixelRatio);
+    highp vec2 display_size_a = vec2((pattern_br_a.x - pattern_tl_a.x) / pixelRatio, (pattern_br_a.y - pattern_tl_a.y) / pixelRatio);
+    highp vec2 display_size_b = vec2((pattern_br_b.x - pattern_tl_b.x) / pixelRatio, (pattern_br_b.y - pattern_tl_b.y) / pixelRatio);
 
-    vec2 pattern_size_a = vec2(display_size_a.x * fromScale / tileZoomRatio, display_size_a.y);
-    vec2 pattern_size_b = vec2(display_size_b.x * toScale / tileZoomRatio, display_size_b.y);
+    highp vec2 pattern_size_a = vec2(display_size_a.x * fromScale / tileZoomRatio, display_size_a.y);
+    highp vec2 pattern_size_b = vec2(display_size_b.x * toScale / tileZoomRatio, display_size_b.y);
 
-    float aspect_a = display_size_a.y / v_floorwidth;
-    float aspect_b = display_size_b.y / v_floorwidth;
+    highp float aspect_a = display_size_a.y / v_floorwidth;
+    highp float aspect_b = display_size_b.y / v_floorwidth;
 
     // Calculate the distance of the pixel from the line in pixels.
     float dist = length(v_normal) * v_width2.s;
@@ -282,16 +284,16 @@ lowp float opacity = u_opacity;
     float blur2 = (blur + 1.0 / DEVICE_PIXEL_RATIO) * v_gamma_scale;
     float alpha = clamp(min(dist - (v_width2.t - blur2), v_width2.s - dist) / blur2, 0.0, 1.0);
 
-    float x_a = mod(v_linesofar / pattern_size_a.x * aspect_a, 1.0);
-    float x_b = mod(v_linesofar / pattern_size_b.x * aspect_b, 1.0);
+    highp float x_a = mod(v_linesofar / pattern_size_a.x * aspect_a, 1.0);
+    highp float x_b = mod(v_linesofar / pattern_size_b.x * aspect_b, 1.0);
 
     float y = 0.5 * v_normal.y + 0.5;
 
-    vec2 texel_size = 1.0 / u_texsize;
-    vec2 half_texel = 0.5 * texel_size;
-    vec2 pos_a = mix(pattern_tl_a * texel_size - texel_size, pattern_br_a * texel_size + texel_size, vec2(x_a, y));
+    highp vec2 texel_size = 1.0 / u_texsize;
+    highp vec2 half_texel = 0.5 * texel_size;
+    highp vec2 pos_a = mix(pattern_tl_a * texel_size - texel_size, pattern_br_a * texel_size + texel_size, vec2(x_a, y));
     pos_a = clamp(pos_a, (pattern_tl_a - 1.0) * texel_size + half_texel, (pattern_br_a + 1.0) * texel_size - half_texel);
-    vec2 pos_b = mix(pattern_tl_b * texel_size - texel_size, pattern_br_b * texel_size + texel_size, vec2(x_b, y));
+    highp vec2 pos_b = mix(pattern_tl_b * texel_size - texel_size, pattern_br_b * texel_size + texel_size, vec2(x_b, y));
     pos_b = clamp(pos_b, (pattern_tl_b - 1.0) * texel_size + half_texel, (pattern_br_b + 1.0) * texel_size - half_texel);
 
     vec4 color = mix(texture(u_image, pos_a), texture(u_image, pos_b), u_fade);
