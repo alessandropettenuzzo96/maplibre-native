@@ -577,10 +577,10 @@ struct FragmentStage {
     half opacity;
 #endif
 #if !defined(HAS_UNIFORM_u_pattern_from)
-    half4 pattern_from;
+    float4 pattern_from;
 #endif
 #if !defined(HAS_UNIFORM_u_pattern_to)
-    half4 pattern_to;
+    float4 pattern_to;
 #endif
     float floorwidth;
 };
@@ -674,10 +674,10 @@ FragmentStage vertex vertexMain(thread const VertexStage vertx [[stage_in]],
         .opacity      = half(unpack_mix_float(vertx.opacity, drawable.opacity_t)),
 #endif
 #if !defined(HAS_UNIFORM_u_pattern_from)
-        .pattern_from = half4(vertx.pattern_from),
+        .pattern_from = float4(vertx.pattern_from),
 #endif
 #if !defined(HAS_UNIFORM_u_pattern_to)
-        .pattern_to   = half4(vertx.pattern_to),
+        .pattern_to   = float4(vertx.pattern_to),
 #endif
         .floorwidth   = floorwidth,
     };
