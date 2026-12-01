@@ -243,6 +243,15 @@ jni::Local<jni::Object<>> FillLayer::getFillPatternBounds(jni::JNIEnv& env) {
     return std::move(*convert<jni::Local<jni::Object<>>>(env, toFillLayer(*layer).getFillPatternBounds()));
 }
 
+jni::Local<jni::Object<>> FillLayer::getFillPatternOffset(jni::JNIEnv& env) {
+    using namespace mln::android::conversion;
+    auto layer = layerPtr.get();
+    if (!layer) {
+        return std::move(*convert<jni::Local<jni::Object<>>>(env, style::FillLayer::getDefaultFillPatternOffset()));
+    }
+    return std::move(*convert<jni::Local<jni::Object<>>>(env, toFillLayer(*layer).getFillPatternOffset()));
+}
+
 jni::Local<jni::Object<>> FillLayer::getFillPatternScale(jni::JNIEnv& env) {
     using namespace mln::android::conversion;
     auto layer = layerPtr.get();
@@ -313,6 +322,7 @@ void FillJavaLayerPeerFactory::registerNative(jni::JNIEnv& env) {
         METHOD(&FillLayer::getFillPatternFit, "nativeGetFillPatternFit"),
         METHOD(&FillLayer::getFillPatternAnchor, "nativeGetFillPatternAnchor"),
         METHOD(&FillLayer::getFillPatternBounds, "nativeGetFillPatternBounds"),
+        METHOD(&FillLayer::getFillPatternOffset, "nativeGetFillPatternOffset"),
         METHOD(&FillLayer::getFillPatternScale, "nativeGetFillPatternScale"));
 }
 

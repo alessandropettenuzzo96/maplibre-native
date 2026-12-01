@@ -77,9 +77,13 @@ vec2 get_pattern_pos(const vec2 pixel_coord_upper, const vec2 pixel_coord_lower,
 // Position in the image of fill-pattern when fill-pattern-bounds are set (fit > 0).
 // bounds and natural_size are in tile units, the result is 0..1
 // across the image (repeat wraps it later). fit: 1 repeat, 2 fill, 3 contain,
-// 4 cover, 5 none, 6 scale-down, 7 scale-up.
+// 4 cover, 5 none, 6 scale-down, 7 scale-up, 8 tile (bounds are the point and
+// the offset there, and the image repeats around the point).
 vec2 get_fit_pattern_pos(const vec4 bounds, const vec2 natural_size, const float fit,
     const vec2 anchor, const vec2 pos) {
+    if (fit > 7.5) {
+        return (pos - bounds.xy) / natural_size + 0.5 + bounds.zw;
+    }
     vec2 size = max(bounds.zw - bounds.xy, vec2(1e-3));
     vec2 ratio = size / natural_size;
     float contain = min(ratio.x, ratio.y);

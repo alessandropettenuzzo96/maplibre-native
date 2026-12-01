@@ -282,7 +282,7 @@ struct FillPatternDrawableUBO {
     float pattern_to_t;
     float opacity_t;
     float color_t;
-    // fill-pattern-fit: 0 repeat without bounds, then repeat, fill, contain, cover, none, scale-down, scale-up
+    // fill-pattern-fit: 0 repeat without bounds, then repeat, fill, contain, cover, none, scale-down, scale-up, tile
     float fit;
     // fill-pattern-anchor as fractions of the bounds, 0 at the top left
     vec2 anchor;
@@ -321,11 +321,11 @@ layout(location = 2) out vec4 frag_color;
 #endif
 
 #if !defined(HAS_UNIFORM_u_pattern_from)
-layout(location = 3) out mediump vec4 frag_pattern_from;
+layout(location = 3) out vec4 frag_pattern_from;
 #endif
 
 #if !defined(HAS_UNIFORM_u_pattern_to)
-layout(location = 4) out mediump vec4 frag_pattern_to;
+layout(location = 4) out vec4 frag_pattern_to;
 #endif
 
 #if !defined(HAS_UNIFORM_u_opacity)
@@ -550,7 +550,7 @@ struct FillOutlinePatternDrawableUBO {
     float pattern_to_t;
     float opacity_t;
     float color_t;
-    // fill-pattern-fit: 0 repeat without bounds, then repeat, fill, contain, cover, none, scale-down, scale-up
+    // fill-pattern-fit: 0 repeat without bounds, then repeat, fill, contain, cover, none, scale-down, scale-up, tile
     float fit;
     // fill-pattern-anchor as fractions of the bounds, 0 at the top left
     vec2 anchor;
@@ -590,11 +590,11 @@ layout(location = 3) out vec4 frag_color;
 #endif
 
 #if !defined(HAS_UNIFORM_u_pattern_from)
-layout(location = 4) out mediump vec4 frag_pattern_from;
+layout(location = 4) out vec4 frag_pattern_from;
 #endif
 
 #if !defined(HAS_UNIFORM_u_pattern_to)
-layout(location = 5) out mediump vec4 frag_pattern_to;
+layout(location = 5) out vec4 frag_pattern_to;
 #endif
 
 #if !defined(HAS_UNIFORM_u_opacity)

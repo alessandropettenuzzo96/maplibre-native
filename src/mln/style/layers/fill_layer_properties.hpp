@@ -53,6 +53,10 @@ struct FillPatternFit : PaintProperty<FillPatternFitType> {
     static FillPatternFitType defaultValue() { return FillPatternFitType::Repeat; }
 };
 
+struct FillPatternOffset : FeatureEvaluatedPaintProperty<std::array<float, 2>> {
+    static std::array<float, 2> defaultValue() { return {{0.f, 0.f}}; }
+};
+
 struct FillPatternScale : PaintProperty<float> {
     static float defaultValue() { return 1.f; }
 };
@@ -78,6 +82,7 @@ class FillPaintProperties : public Properties<
     FillPatternAnchor,
     FillPatternBounds,
     FillPatternFit,
+    FillPatternOffset,
     FillPatternScale,
     FillTranslate,
     FillTranslateAnchor

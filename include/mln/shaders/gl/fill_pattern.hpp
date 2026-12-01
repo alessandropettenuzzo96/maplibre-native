@@ -30,7 +30,7 @@ layout (std140) uniform FillPatternDrawableUBO {
     highp float u_pattern_to_t;
     highp float u_opacity_t;
     highp float u_color_t;
-    // fill-pattern-fit: 0 repeat without bounds, then repeat, fill, contain, cover, none, scale-down, scale-up
+    // fill-pattern-fit: 0 repeat without bounds, then repeat, fill, contain, cover, none, scale-down, scale-up, tile
     highp float u_fit;
     // fill-pattern-anchor as fractions of the bounds, 0 at the top left
     highp vec2 u_anchor;
@@ -69,12 +69,12 @@ layout (location = 3) in lowp vec2 a_opacity;
 out lowp float opacity;
 #endif
 #ifndef HAS_UNIFORM_u_pattern_from
-layout (location = 4) in lowp vec4 a_pattern_from;
-out lowp vec4 pattern_from;
+layout (location = 4) in highp vec4 a_pattern_from;
+out highp vec4 pattern_from;
 #endif
 #ifndef HAS_UNIFORM_u_pattern_to
-layout (location = 5) in lowp vec4 a_pattern_to;
-out lowp vec4 pattern_to;
+layout (location = 5) in highp vec4 a_pattern_to;
+out highp vec4 pattern_to;
 #endif
 
 void main() {
@@ -91,12 +91,12 @@ lowp float opacity = u_opacity;
     #ifndef HAS_UNIFORM_u_pattern_from
 pattern_from = a_pattern_from;
 #else
-mediump vec4 pattern_from = u_pattern_from;
+highp vec4 pattern_from = u_pattern_from;
 #endif
     #ifndef HAS_UNIFORM_u_pattern_to
 pattern_to = a_pattern_to;
 #else
-mediump vec4 pattern_to = u_pattern_to;
+highp vec4 pattern_to = u_pattern_to;
 #endif
 
     vec2 pattern_tl_a = pattern_from.xy;
@@ -153,10 +153,10 @@ in highp vec4 color;
 in lowp float opacity;
 #endif
 #ifndef HAS_UNIFORM_u_pattern_from
-in lowp vec4 pattern_from;
+in highp vec4 pattern_from;
 #endif
 #ifndef HAS_UNIFORM_u_pattern_to
-in lowp vec4 pattern_to;
+in highp vec4 pattern_to;
 #endif
 
 void main() {
@@ -167,10 +167,10 @@ highp vec4 color = u_color;
 lowp float opacity = u_opacity;
 #endif
     #ifdef HAS_UNIFORM_u_pattern_from
-mediump vec4 pattern_from = u_pattern_from;
+highp vec4 pattern_from = u_pattern_from;
 #endif
     #ifdef HAS_UNIFORM_u_pattern_to
-mediump vec4 pattern_to = u_pattern_to;
+highp vec4 pattern_to = u_pattern_to;
 #endif
 
     vec2 pattern_tl_a = pattern_from.xy;

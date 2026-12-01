@@ -35,6 +35,7 @@ MBGL_DEFINE_ENUM(FillPatternFitType,
                      {FillPatternFitType::None, "none"},
                      {FillPatternFitType::ScaleDown, "scale-down"},
                      {FillPatternFitType::ScaleUp, "scale-up"},
+                     {FillPatternFitType::Tile, "tile"},
                  });
 
 MBGL_DEFINE_ENUM(RasterResamplingType,

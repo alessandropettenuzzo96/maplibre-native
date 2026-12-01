@@ -23,14 +23,14 @@ in float v_fit;
 
 #pragma mapbox: define highp vec4 color
 #pragma mapbox: define lowp float opacity
-#pragma mapbox: define lowp vec4 pattern_from
-#pragma mapbox: define lowp vec4 pattern_to
+#pragma mapbox: define highp vec4 pattern_from
+#pragma mapbox: define highp vec4 pattern_to
 
 void main() {
     #pragma mapbox: initialize highp vec4 color
     #pragma mapbox: initialize lowp float opacity
-    #pragma mapbox: initialize mediump vec4 pattern_from
-    #pragma mapbox: initialize mediump vec4 pattern_to
+    #pragma mapbox: initialize highp vec4 pattern_from
+    #pragma mapbox: initialize highp vec4 pattern_to
 
     vec2 pattern_tl_a = pattern_from.xy;
     vec2 pattern_br_a = pattern_from.zw;

@@ -60,7 +60,7 @@ struct alignas(16) FillPatternDrawableUBO {
     /* 88 */ float pattern_to_t;
     /* 92 */ float opacity_t;
     /* 96 */ float color_t;
-    // fill-pattern-fit: 0 repeat without bounds, then repeat, fill, contain, cover, none, scale-down, scale-up
+    // fill-pattern-fit: 0 repeat without bounds, then repeat, fill, contain, cover, none, scale-down, scale-up, tile
     /*100 */ float fit;
     // fill-pattern-anchor as fractions of the bounds, 0 at the top left
     /*104 */ float2 anchor;
@@ -92,7 +92,7 @@ struct alignas(16) FillOutlinePatternDrawableUBO {
     /* 88 */ float pattern_to_t;
     /* 92 */ float opacity_t;
     /* 96 */ float color_t;
-    // fill-pattern-fit: 0 repeat without bounds, then repeat, fill, contain, cover, none, scale-down, scale-up
+    // fill-pattern-fit: 0 repeat without bounds, then repeat, fill, contain, cover, none, scale-down, scale-up, tile
     /*100 */ float fit;
     // fill-pattern-anchor as fractions of the bounds, 0 at the top left
     /*104 */ float2 anchor;
@@ -347,10 +347,10 @@ struct FragmentStage {
     half4 color;
 #endif
 #if !defined(HAS_UNIFORM_u_pattern_from)
-    half4 pattern_from;
+    float4 pattern_from;
 #endif
 #if !defined(HAS_UNIFORM_u_pattern_to)
-    half4 pattern_to;
+    float4 pattern_to;
 #endif
 #if !defined(HAS_UNIFORM_u_opacity)
     half opacity;
@@ -416,10 +416,10 @@ FragmentStage vertex vertexMain(thread const VertexStage vertx [[stage_in]],
         .color          = half4(unpack_mix_color(vertx.color, drawable.color_t)),
 #endif
 #if !defined(HAS_UNIFORM_u_pattern_from)
-        .pattern_from   = half4(pattern_from),
+        .pattern_from   = pattern_from,
 #endif
 #if !defined(HAS_UNIFORM_u_pattern_to)
-        .pattern_to     = half4(pattern_to),
+        .pattern_to     = pattern_to,
 #endif
 #if !defined(HAS_UNIFORM_u_opacity)
         .opacity        = half(unpack_mix_float(vertx.opacity, drawable.opacity_t)),
@@ -533,10 +533,10 @@ struct FragmentStage {
     half4 color;
 #endif
 #if !defined(HAS_UNIFORM_u_pattern_from)
-    half4 pattern_from;
+    float4 pattern_from;
 #endif
 #if !defined(HAS_UNIFORM_u_pattern_to)
-    half4 pattern_to;
+    float4 pattern_to;
 #endif
 #if !defined(HAS_UNIFORM_u_opacity)
     half opacity;
@@ -610,10 +610,10 @@ FragmentStage vertex vertexMain(thread const VertexStage vertx [[stage_in]],
         .color          = half4(unpack_mix_color(vertx.color, drawable.color_t)),
 #endif
 #if !defined(HAS_UNIFORM_u_pattern_from)
-        .pattern_from   = half4(pattern_from),
+        .pattern_from   = pattern_from,
 #endif
 #if !defined(HAS_UNIFORM_u_pattern_to)
-        .pattern_to     = half4(pattern_to),
+        .pattern_to     = pattern_to,
 #endif
 #if !defined(HAS_UNIFORM_u_opacity)
         .opacity        = half(opacity),

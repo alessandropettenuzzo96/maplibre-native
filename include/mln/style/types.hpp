@@ -70,7 +70,8 @@ enum class FillPatternFitType : uint8_t {
     Cover,
     None,
     ScaleDown,
-    ScaleUp
+    ScaleUp,
+    Tile
 };
 
 enum class RotateAnchorType : bool {

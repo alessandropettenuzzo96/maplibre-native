@@ -187,7 +187,7 @@ function layoutPropertyType(property) {
  */
 function paintPropertyType(property, type) {
   // Evaluated per feature by the renderer, not passed to shaders through binders.
-  if (['fill-pattern-bounds'].includes(property.name))
+  if (['fill-pattern-bounds', 'fill-pattern-offset'].includes(property.name))
       return `FeatureEvaluatedPaintProperty<${evaluatedType(property)}>`;
   switch (property['property-type']) {
     case 'data-driven':

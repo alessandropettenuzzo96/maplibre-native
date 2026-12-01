@@ -20,7 +20,7 @@ layout (std140) uniform FillPatternDrawableUBO {
     highp float u_pattern_to_t;
     highp float u_opacity_t;
     highp float u_color_t;
-    // fill-pattern-fit: 0 repeat without bounds, then repeat, fill, contain, cover, none, scale-down, scale-up
+    // fill-pattern-fit: 0 repeat without bounds, then repeat, fill, contain, cover, none, scale-down, scale-up, tile
     highp float u_fit;
     // fill-pattern-anchor as fractions of the bounds, 0 at the top left
     highp vec2 u_anchor;
@@ -52,14 +52,14 @@ out float v_fit;
 
 #pragma mapbox: define highp vec4 color
 #pragma mapbox: define lowp float opacity
-#pragma mapbox: define lowp vec4 pattern_from
-#pragma mapbox: define lowp vec4 pattern_to
+#pragma mapbox: define highp vec4 pattern_from
+#pragma mapbox: define highp vec4 pattern_to
 
 void main() {
     #pragma mapbox: initialize highp vec4 color
     #pragma mapbox: initialize lowp float opacity
-    #pragma mapbox: initialize mediump vec4 pattern_from
-    #pragma mapbox: initialize mediump vec4 pattern_to
+    #pragma mapbox: initialize highp vec4 pattern_from
+    #pragma mapbox: initialize highp vec4 pattern_to
 
     vec2 pattern_tl_a = pattern_from.xy;
     vec2 pattern_br_a = pattern_from.zw;

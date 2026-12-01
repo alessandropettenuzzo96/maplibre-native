@@ -75,6 +75,12 @@ public:
     void setFillPatternFitTransition(const TransitionOptions&);
     TransitionOptions getFillPatternFitTransition() const;
 
+    static PropertyValue<std::array<float, 2>> getDefaultFillPatternOffset();
+    const PropertyValue<std::array<float, 2>>& getFillPatternOffset() const;
+    void setFillPatternOffset(const PropertyValue<std::array<float, 2>>&);
+    void setFillPatternOffsetTransition(const TransitionOptions&);
+    TransitionOptions getFillPatternOffsetTransition() const;
+
     static PropertyValue<float> getDefaultFillPatternScale();
     const PropertyValue<float>& getFillPatternScale() const;
     void setFillPatternScale(const PropertyValue<float>&);

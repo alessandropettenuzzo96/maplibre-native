@@ -26,7 +26,11 @@ FillBucket::FillBucket(const FillBucket::PossiblyEvaluatedLayoutProperties&,
                                      std::forward_as_tuple(getEvaluated<FillLayerProperties>(pair.second), zoom));
         const auto& properties = static_cast<const FillLayerProperties&>(*pair.second);
         if (!properties.layerImpl().paint.get<FillPatternBounds>().value.isUndefined()) {
-            patternBoundsValues.emplace(pair.first, properties.evaluated.get<FillPatternBounds>());
+            patternBoundsValues.emplace(
+                pair.first,
+                PatternBoundsValue{.bounds = properties.evaluated.get<FillPatternBounds>(),
+                                   .offset = properties.evaluated.get<FillPatternOffset>(),
+                                   .tile = properties.evaluated.get<FillPatternFit>() == FillPatternFitType::Tile});
             patternBounds.emplace(pair.first, std::make_shared<PatternBoundsVector>());
         }
     }
@@ -53,7 +57,12 @@ void FillBucket::populatePatternBounds(const GeometryTileFeature& feature,
                                        const CanonicalTileID& canonical) {
     const auto count = vertices.elements() - vertexOffset;
     for (const auto& [layerID, value] : patternBoundsValues) {
-        const auto bounds = boundsInTile(value.evaluate(feature, zoom, canonical, {{}}), canonical);
+        auto bounds = boundsInTile(value.bounds.evaluate(feature, zoom, canonical, {{}}), canonical);
+        if (value.tile) {
+            // The center of the bounds and the offset of the image there.
+            const auto offset = value.offset.evaluate(feature, zoom, canonical, {{}});
+            bounds = {{(bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2, offset[0], offset[1]}};
+        }
         auto& target = *patternBounds.at(layerID);
         for (std::size_t i = 0; i < count; ++i) {
             target.emplace_back(PatternBoundsVertex{bounds});

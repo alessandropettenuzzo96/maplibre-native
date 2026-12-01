@@ -328,7 +328,7 @@ struct FillPatternDrawableUBO {
     pattern_to_t: f32,
     opacity_t: f32,
     color_t: f32,
-    // fill-pattern-fit: 0 repeat without bounds, then repeat, fill, contain, cover, none, scale-down, scale-up
+    // fill-pattern-fit: 0 repeat without bounds, then repeat, fill, contain, cover, none, scale-down, scale-up, tile
     fit: f32,
     // fill-pattern-anchor as fractions of the bounds, 0 at the top left
     anchor: vec2<f32>,
@@ -624,7 +624,7 @@ struct FillOutlinePatternDrawableUBO {
     pattern_to_t: f32,
     opacity_t: f32,
     color_t: f32,
-    // fill-pattern-fit: 0 repeat without bounds, then repeat, fill, contain, cover, none, scale-down, scale-up
+    // fill-pattern-fit: 0 repeat without bounds, then repeat, fill, contain, cover, none, scale-down, scale-up, tile
     fit: f32,
     // fill-pattern-anchor as fractions of the bounds, 0 at the top left
     anchor: vec2<f32>,

@@ -201,7 +201,7 @@ public class PropertyFactory {
   }
 
   /**
-   * How the image of {@link PropertyFactory#fillPattern} fills each polygon. Every value other than `repeat` draws one image per polygon, placed in {@link PropertyFactory#fillPatternBounds}; without bounds they behave like `repeat`.
+   * How the image of {@link PropertyFactory#fillPattern} fills each polygon. Every value other than `repeat` and `tile` draws one image per polygon, placed in {@link PropertyFactory#fillPatternBounds}; without bounds they behave like `repeat`.
    *
    * @param value a String value
    * @return property wrapper around String
@@ -211,7 +211,7 @@ public class PropertyFactory {
   }
 
   /**
-   * How the image of {@link PropertyFactory#fillPattern} fills each polygon. Every value other than `repeat` draws one image per polygon, placed in {@link PropertyFactory#fillPatternBounds}; without bounds they behave like `repeat`.
+   * How the image of {@link PropertyFactory#fillPattern} fills each polygon. Every value other than `repeat` and `tile` draws one image per polygon, placed in {@link PropertyFactory#fillPatternBounds}; without bounds they behave like `repeat`.
    *
    * @param expression an expression statement
    * @return property wrapper around an expression statement
@@ -261,7 +261,27 @@ public class PropertyFactory {
   }
 
   /**
-   * Scales the natural size of the image of {@link PropertyFactory#fillPattern}: the size of the repeating pattern, and the size used by the `none`, `scale-down` and `scale-up` values of {@link Property.FILL_PATTERN_FIT}. With {@link Property.FILL_PATTERN_FIT} other than `repeat`, the natural size stays the same on screen at fractional zoom levels, so `scale-up` keeps the image at a fixed size on screen until the bounds cover more.
+   * The point of the image of {@link PropertyFactory#fillPattern} shown at the center of {@link PropertyFactory#fillPatternBounds}, as its distance from the center of the image: `[0.5, 0]` shows the right edge of the image there, at every zoom level. Only used by the `tile` value of {@link Property.FILL_PATTERN_FIT}. The same image can start from another point in each polygon.
+   *
+   * @param value a Float[] value
+   * @return property wrapper around Float[]
+   */
+  public static PropertyValue<Float[]> fillPatternOffset(Float[] value) {
+    return new PaintPropertyValue<>("fill-pattern-offset", value);
+  }
+
+  /**
+   * The point of the image of {@link PropertyFactory#fillPattern} shown at the center of {@link PropertyFactory#fillPatternBounds}, as its distance from the center of the image: `[0.5, 0]` shows the right edge of the image there, at every zoom level. Only used by the `tile` value of {@link Property.FILL_PATTERN_FIT}. The same image can start from another point in each polygon.
+   *
+   * @param expression an expression statement
+   * @return property wrapper around an expression statement
+   */
+  public static PropertyValue<Expression> fillPatternOffset(Expression expression) {
+    return new PaintPropertyValue<>("fill-pattern-offset", expression);
+  }
+
+  /**
+   * Scales the natural size of the image of {@link PropertyFactory#fillPattern}: the size of the repeating pattern, and the size used by the `none`, `scale-down`, `scale-up` and `tile` values of {@link Property.FILL_PATTERN_FIT}. With {@link Property.FILL_PATTERN_FIT} other than `repeat`, the natural size stays the same on screen at fractional zoom levels, so `scale-up` keeps the image at a fixed size on screen until the bounds cover more.
    *
    * @param value a Float value
    * @return property wrapper around Float
@@ -271,7 +291,7 @@ public class PropertyFactory {
   }
 
   /**
-   * Scales the natural size of the image of {@link PropertyFactory#fillPattern}: the size of the repeating pattern, and the size used by the `none`, `scale-down` and `scale-up` values of {@link Property.FILL_PATTERN_FIT}. With {@link Property.FILL_PATTERN_FIT} other than `repeat`, the natural size stays the same on screen at fractional zoom levels, so `scale-up` keeps the image at a fixed size on screen until the bounds cover more.
+   * Scales the natural size of the image of {@link PropertyFactory#fillPattern}: the size of the repeating pattern, and the size used by the `none`, `scale-down`, `scale-up` and `tile` values of {@link Property.FILL_PATTERN_FIT}. With {@link Property.FILL_PATTERN_FIT} other than `repeat`, the natural size stays the same on screen at fractional zoom levels, so `scale-up` keeps the image at a fixed size on screen until the bounds cover more.
    *
    * @param expression an expression statement
    * @return property wrapper around an expression statement

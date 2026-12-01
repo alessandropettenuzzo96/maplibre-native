@@ -459,7 +459,7 @@ public final class Property {
   @Retention(RetentionPolicy.SOURCE)
   public @interface FILL_TRANSLATE_ANCHOR {}
 
-  // FILL_PATTERN_FIT: How the image of `fill-pattern` fills each polygon. Every value other than `repeat` draws one image per polygon, placed in `fill-pattern-bounds`; without bounds they behave like `repeat`.
+  // FILL_PATTERN_FIT: How the image of `fill-pattern` fills each polygon. Every value other than `repeat` and `tile` draws one image per polygon, placed in `fill-pattern-bounds`; without bounds they behave like `repeat`.
 
   /**
    * The image repeats, aligned to the world origin, or to {@link FILL_PATTERN_BOUNDS} and {@link FILL_PATTERN_ANCHOR} when bounds are set.
@@ -489,9 +489,13 @@ public final class Property {
    * The larger of {@link Property#FILL_PATTERN_FIT_NONE} and {@link Property#FILL_PATTERN_FIT_COVER}.
    */
   public static final String FILL_PATTERN_FIT_SCALE_UP = "scale-up";
+  /**
+   * The image keeps its natural size on screen, like {@link Property#FILL_PATTERN_FIT_NONE}, and repeats around the center of the bounds, moved by {@link FILL_PATTERN_OFFSET}. Only the center of the bounds is used: {@link FILL_PATTERN_ANCHOR} has no effect.
+   */
+  public static final String FILL_PATTERN_FIT_TILE = "tile";
 
   /**
-   * How the image of `fill-pattern` fills each polygon. Every value other than `repeat` draws one image per polygon, placed in `fill-pattern-bounds`; without bounds they behave like `repeat`.
+   * How the image of `fill-pattern` fills each polygon. Every value other than `repeat` and `tile` draws one image per polygon, placed in `fill-pattern-bounds`; without bounds they behave like `repeat`.
    */
   @StringDef({
       FILL_PATTERN_FIT_REPEAT,
@@ -501,6 +505,7 @@ public final class Property {
       FILL_PATTERN_FIT_NONE,
       FILL_PATTERN_FIT_SCALE_DOWN,
       FILL_PATTERN_FIT_SCALE_UP,
+      FILL_PATTERN_FIT_TILE,
     })
   @Retention(RetentionPolicy.SOURCE)
   public @interface FILL_PATTERN_FIT {}

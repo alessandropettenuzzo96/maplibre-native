@@ -415,6 +415,18 @@ public class FillLayer extends Layer {
   }
 
   /**
+   * Get the FillPatternOffset property
+   *
+   * @return property wrapper value around Float[]
+   */
+  @NonNull
+  @SuppressWarnings("unchecked")
+  public PropertyValue<Float[]> getFillPatternOffset() {
+    checkThread();
+    return (PropertyValue<Float[]>) new PropertyValue("fill-pattern-offset", nativeGetFillPatternOffset());
+  }
+
+  /**
    * Get the FillPatternScale property
    *
    * @return property wrapper value around Float
@@ -504,6 +516,10 @@ public class FillLayer extends Layer {
   @NonNull
   @Keep
   private native Object nativeGetFillPatternBounds();
+
+  @NonNull
+  @Keep
+  private native Object nativeGetFillPatternOffset();
 
   @NonNull
   @Keep

@@ -480,6 +480,19 @@ public class FillLayerTest extends BaseLayerTest {
 
   @Test
   @UiThreadTest
+  public void testFillPatternOffsetAsConstant() {
+    Timber.i("fill-pattern-offset");
+    assertNotNull(layer);
+    assertNull(layer.getFillPatternOffset().getValue());
+
+    // Set and Get
+    Float[] propertyValue = new Float[] {0f, 0f};
+    layer.setProperties(fillPatternOffset(propertyValue));
+    assertArrayEquals(layer.getFillPatternOffset().getValue(), propertyValue);
+  }
+
+  @Test
+  @UiThreadTest
   public void testFillPatternScaleAsConstant() {
     Timber.i("fill-pattern-scale");
     assertNotNull(layer);

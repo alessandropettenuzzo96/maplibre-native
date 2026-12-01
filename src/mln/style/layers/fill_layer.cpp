@@ -306,6 +306,34 @@ TransitionOptions FillLayer::getFillPatternFitTransition() const {
     return impl().paint.template get<FillPatternFit>().options;
 }
 
+PropertyValue<std::array<float, 2>> FillLayer::getDefaultFillPatternOffset() {
+    return {{{0.f, 0.f}}};
+}
+
+const PropertyValue<std::array<float, 2>>& FillLayer::getFillPatternOffset() const {
+    return impl().paint.template get<FillPatternOffset>().value;
+}
+
+void FillLayer::setFillPatternOffset(const PropertyValue<std::array<float, 2>>& value) {
+    if (value == getFillPatternOffset())
+        return;
+    auto impl_ = mutableImpl();
+    impl_->paint.template get<FillPatternOffset>().value = value;
+    baseImpl = std::move(impl_);
+    observer->onLayerChanged(*this);
+}
+
+void FillLayer::setFillPatternOffsetTransition(const TransitionOptions& options) {
+    auto impl_ = mutableImpl();
+    impl_->paint.template get<FillPatternOffset>().options = options;
+    baseImpl = std::move(impl_);
+    observer->onLayerChanged(*this);
+}
+
+TransitionOptions FillLayer::getFillPatternOffsetTransition() const {
+    return impl().paint.template get<FillPatternOffset>().options;
+}
+
 PropertyValue<float> FillLayer::getDefaultFillPatternScale() {
     return {1.f};
 }
@@ -394,7 +422,7 @@ using namespace conversion;
 
 namespace {
 
-constexpr uint8_t kPaintPropertyCount = 22u;
+constexpr uint8_t kPaintPropertyCount = 24u;
 
 enum class Property : uint8_t {
     FillAntialias,
@@ -405,6 +433,7 @@ enum class Property : uint8_t {
     FillPatternAnchor,
     FillPatternBounds,
     FillPatternFit,
+    FillPatternOffset,
     FillPatternScale,
     FillTranslate,
     FillTranslateAnchor,
@@ -416,6 +445,7 @@ enum class Property : uint8_t {
     FillPatternAnchorTransition,
     FillPatternBoundsTransition,
     FillPatternFitTransition,
+    FillPatternOffsetTransition,
     FillPatternScaleTransition,
     FillTranslateTransition,
     FillTranslateAnchorTransition,
@@ -436,6 +466,7 @@ constexpr const auto layerProperties = mapbox::eternal::hash_map<mapbox::eternal
      {"fill-pattern-anchor", toUint8(Property::FillPatternAnchor)},
      {"fill-pattern-bounds", toUint8(Property::FillPatternBounds)},
      {"fill-pattern-fit", toUint8(Property::FillPatternFit)},
+     {"fill-pattern-offset", toUint8(Property::FillPatternOffset)},
      {"fill-pattern-scale", toUint8(Property::FillPatternScale)},
      {"fill-translate", toUint8(Property::FillTranslate)},
      {"fill-translate-anchor", toUint8(Property::FillTranslateAnchor)},
@@ -447,6 +478,7 @@ constexpr const auto layerProperties = mapbox::eternal::hash_map<mapbox::eternal
      {"fill-pattern-anchor-transition", toUint8(Property::FillPatternAnchorTransition)},
      {"fill-pattern-bounds-transition", toUint8(Property::FillPatternBoundsTransition)},
      {"fill-pattern-fit-transition", toUint8(Property::FillPatternFitTransition)},
+     {"fill-pattern-offset-transition", toUint8(Property::FillPatternOffsetTransition)},
      {"fill-pattern-scale-transition", toUint8(Property::FillPatternScaleTransition)},
      {"fill-translate-transition", toUint8(Property::FillTranslateTransition)},
      {"fill-translate-anchor-transition", toUint8(Property::FillTranslateAnchorTransition)},
@@ -470,6 +502,8 @@ StyleProperty getLayerProperty(const FillLayer& layer, Property property) {
             return makeStyleProperty(layer.getFillPatternBounds());
         case Property::FillPatternFit:
             return makeStyleProperty(layer.getFillPatternFit());
+        case Property::FillPatternOffset:
+            return makeStyleProperty(layer.getFillPatternOffset());
         case Property::FillPatternScale:
             return makeStyleProperty(layer.getFillPatternScale());
         case Property::FillTranslate:
@@ -492,6 +526,8 @@ StyleProperty getLayerProperty(const FillLayer& layer, Property property) {
             return makeStyleProperty(layer.getFillPatternBoundsTransition());
         case Property::FillPatternFitTransition:
             return makeStyleProperty(layer.getFillPatternFitTransition());
+        case Property::FillPatternOffsetTransition:
+            return makeStyleProperty(layer.getFillPatternOffsetTransition());
         case Property::FillPatternScaleTransition:
             return makeStyleProperty(layer.getFillPatternScaleTransition());
         case Property::FillTranslateTransition:
@@ -615,6 +651,16 @@ std::optional<Error> FillLayer::setPropertyInternal(const std::string& name, con
         setFillPatternFit(*typedValue);
         return std::nullopt;
     }
+    if (property == Property::FillPatternOffset) {
+        Error error;
+        const auto& typedValue = convert<PropertyValue<std::array<float, 2>>>(value, error, true, false);
+        if (!typedValue) {
+            return error;
+        }
+
+        setFillPatternOffset(*typedValue);
+        return std::nullopt;
+    }
     if (property == Property::FillPatternScale) {
         Error error;
         const auto& typedValue = convert<PropertyValue<float>>(value, error, false, false);
@@ -689,6 +735,11 @@ std::optional<Error> FillLayer::setPropertyInternal(const std::string& name, con
 
     if (property == Property::FillPatternFitTransition) {
         setFillPatternFitTransition(*transition);
+        return std::nullopt;
+    }
+
+    if (property == Property::FillPatternOffsetTransition) {
+        setFillPatternOffsetTransition(*transition);
         return std::nullopt;
     }
 

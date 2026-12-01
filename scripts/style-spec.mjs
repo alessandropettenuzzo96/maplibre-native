@@ -209,10 +209,11 @@ modifiedReferenceSpec["paint_fill"]["fill-pattern-fit"] = {
     "cover": {"doc": "The image is scaled to cover the bounds, keeping its aspect ratio, and cropped by the polygon."},
     "none": {"doc": "The image keeps its natural size on screen and is cropped by the polygon."},
     "scale-down": {"doc": "The smaller of `none` and `contain`."},
-    "scale-up": {"doc": "The larger of `none` and `cover`."}
+    "scale-up": {"doc": "The larger of `none` and `cover`."},
+    "tile": {"doc": "The image keeps its natural size on screen, like `none`, and repeats around the center of the bounds, moved by `fill-pattern-offset`. Only the center of the bounds is used: `fill-pattern-anchor` has no effect."}
   },
   "default": "repeat",
-  "doc": "How the image of `fill-pattern` fills each polygon. Every value other than `repeat` draws one image per polygon, placed in `fill-pattern-bounds`; without bounds they behave like `repeat`.",
+  "doc": "How the image of `fill-pattern` fills each polygon. Every value other than `repeat` and `tile` draws one image per polygon, placed in `fill-pattern-bounds`; without bounds they behave like `repeat`.",
   "requires": ["fill-pattern"],
   "expression": {"interpolated": false, "parameters": ["zoom"]},
   "property-type": "data-constant"
@@ -248,12 +249,23 @@ modifiedReferenceSpec["paint_fill"]["fill-pattern-bounds"] = {
   "property-type": "data-driven"
 };
 
+modifiedReferenceSpec["paint_fill"]["fill-pattern-offset"] = {
+  "type": "array",
+  "value": "number",
+  "length": 2,
+  "default": [0, 0],
+  "units": "fraction of the image",
+  "doc": "The point of the image of `fill-pattern` shown at the center of `fill-pattern-bounds`, as its distance from the center of the image: `[0.5, 0]` shows the right edge of the image there, at every zoom level. Only used by the `tile` value of `fill-pattern-fit`. The same image can start from another point in each polygon.",
+  "requires": ["fill-pattern", "fill-pattern-bounds"],
+  "expression": {"interpolated": false, "parameters": ["feature"]},
+  "property-type": "data-driven"
+};
 modifiedReferenceSpec["paint_fill"]["fill-pattern-scale"] = {
   "type": "number",
   "default": 1,
   "minimum": 0,
   "units": "factor of the natural size",
-  "doc": "Scales the natural size of the image of `fill-pattern`: the size of the repeating pattern, and the size used by the `none`, `scale-down` and `scale-up` values of `fill-pattern-fit`. With `fill-pattern-fit` other than `repeat`, the natural size stays the same on screen at fractional zoom levels, so `scale-up` keeps the image at a fixed size on screen until the bounds cover more.",
+  "doc": "Scales the natural size of the image of `fill-pattern`: the size of the repeating pattern, and the size used by the `none`, `scale-down`, `scale-up` and `tile` values of `fill-pattern-fit`. With `fill-pattern-fit` other than `repeat`, the natural size stays the same on screen at fractional zoom levels, so `scale-up` keeps the image at a fixed size on screen until the bounds cover more.",
   "requires": ["fill-pattern"],
   "expression": {"interpolated": true, "parameters": ["zoom"]},
   "property-type": "data-constant",

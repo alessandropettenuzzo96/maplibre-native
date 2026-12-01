@@ -8,6 +8,8 @@ bool FillLayer::Impl::hasLayoutDifference(const Layer::Impl& other) const {
     const auto& impl = static_cast<const style::FillLayer::Impl&>(other);
     return filter != impl.filter || visibility != impl.visibility || layout != impl.layout ||
            paint.get<FillPattern>().value != impl.paint.get<FillPattern>().value ||
+           // With `tile` the bucket holds other values than with the other fits.
+           paint.get<FillPatternFit>().value != impl.paint.get<FillPatternFit>().value ||
            paint.hasDataDrivenPropertyDifference(impl.paint);
 }
 

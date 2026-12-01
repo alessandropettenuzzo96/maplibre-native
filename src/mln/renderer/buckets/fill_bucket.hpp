@@ -105,7 +105,12 @@ private:
 
     void populatePatternBounds(const GeometryTileFeature&, std::size_t vertexOffset, const CanonicalTileID&);
 
-    std::map<std::string, PossiblyEvaluatedPropertyValue<std::array<float, 4>>> patternBoundsValues;
+    struct PatternBoundsValue {
+        PossiblyEvaluatedPropertyValue<std::array<float, 4>> bounds;
+        PossiblyEvaluatedPropertyValue<std::array<float, 2>> offset;
+        bool tile;
+    };
+    std::map<std::string, PatternBoundsValue> patternBoundsValues;
     float zoom = 0;
 
     mln::unordered_map<std::string, bool> sdfPatterns;

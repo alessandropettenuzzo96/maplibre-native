@@ -28,7 +28,7 @@ using namespace shaders;
 namespace {
 
 /// fill-pattern-fit for the shaders: 0 is repeat without fill-pattern-bounds (as before
-/// fit and bounds existed), then repeat, fill, contain, cover, none, scale-down, scale-up.
+/// fit and bounds existed), then repeat, fill, contain, cover, none, scale-down, scale-up, tile.
 float fillPatternFit(const FillLayerProperties& props) {
     if (props.layerImpl().paint.get<FillPatternBounds>().value.isUndefined()) {
         return 0.0f;

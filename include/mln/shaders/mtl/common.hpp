@@ -71,9 +71,13 @@ inline float2 get_pattern_pos(const float2 pixel_coord_upper, const float2 pixel
 // Position in the image of fill-pattern when fill-pattern-bounds are set (fit > 0).
 // bounds and natural_size are in tile units, the result is 0..1
 // across the image (repeat wraps it later). fit: 1 repeat, 2 fill, 3 contain,
-// 4 cover, 5 none, 6 scale-down, 7 scale-up.
+// 4 cover, 5 none, 6 scale-down, 7 scale-up, 8 tile (bounds are the point and
+// the offset there, and the image repeats around the point).
 inline float2 get_fit_pattern_pos(const float4 bounds, const float2 natural_size, const float fit,
                                   const float2 anchor, const float2 pos) {
+    if (fit > 7.5) {
+        return (pos - bounds.xy) / natural_size + 0.5 + bounds.zw;
+    }
     const float2 size = max(bounds.zw - bounds.xy, float2(1e-3));
     const float2 ratio = size / natural_size;
     const float contain = min(ratio.x, ratio.y);
@@ -94,11 +98,11 @@ inline float2 get_fit_pattern_pos(const float4 bounds, const float2 natural_size
     return (pos - origin) / image;
 }
 
-// Image coordinate of a fill pattern for fill-pattern-fit. Repeat wraps; one
+// Image coordinate of a fill pattern for fill-pattern-fit. Repeat and tile wrap; one
 // image per polygon stays half a pixel inside the image, so that filtering does
 // not blend in the opposite edge of the image.
 inline float2 get_fit_image_coord(const float2 pos, const float fit, const float2 image_pixels) {
-    if (fit < 1.5) {
+    if (fit < 1.5 || fit > 7.5) {
         return glMod(pos, 1.0);
     }
     const float2 half_pixel = 0.5 / max(image_pixels, float2(1.0));
@@ -107,7 +111,7 @@ inline float2 get_fit_image_coord(const float2 pos, const float fit, const float
 
 // 0 outside the image when one image fills the polygon (contain, none, scale-down).
 inline float get_fit_image_alpha(const float2 pos, const float fit) {
-    if (fit < 1.5) {
+    if (fit < 1.5 || fit > 7.5) {
         return 1.0;
     }
     return step(0.0, pos.x) * step(0.0, pos.y) * step(pos.x, 1.0) * step(pos.y, 1.0);

@@ -87,9 +87,13 @@ fn get_pattern_pos(pixel_coord_upper: vec2<f32>, pixel_coord_lower: vec2<f32>,
 // Position in the image of fill-pattern when fill-pattern-bounds are set (fit > 0).
 // bounds and natural_size are in tile units, the result is 0..1
 // across the image (repeat wraps it later). fit: 1 repeat, 2 fill, 3 contain,
-// 4 cover, 5 none, 6 scale-down, 7 scale-up.
+// 4 cover, 5 none, 6 scale-down, 7 scale-up, 8 tile (bounds are the point and
+// the offset there, and the image repeats around the point).
 fn get_fit_pattern_pos(bounds: vec4<f32>, natural_size: vec2<f32>, fit: f32,
                        anchor: vec2<f32>, pos: vec2<f32>) -> vec2<f32> {
+    if (fit > 7.5) {
+        return (pos - bounds.xy) / natural_size + vec2<f32>(0.5) + bounds.zw;
+    }
     let size = max(bounds.zw - bounds.xy, vec2<f32>(1e-3));
     let ratio = size / natural_size;
     let contain = min(ratio.x, ratio.y);
@@ -110,11 +114,11 @@ fn get_fit_pattern_pos(bounds: vec4<f32>, natural_size: vec2<f32>, fit: f32,
     return (pos - origin) / image;
 }
 
-// Image coordinate of a fill pattern for fill-pattern-fit. Repeat wraps; one
+// Image coordinate of a fill pattern for fill-pattern-fit. Repeat and tile wrap; one
 // image per polygon stays half a pixel inside the image, so that filtering does
 // not blend in the opposite edge of the image.
 fn get_fit_image_coord(pos: vec2<f32>, fit: f32, image_pixels: vec2<f32>) -> vec2<f32> {
-    if (fit < 1.5) {
+    if (fit < 1.5 || fit > 7.5) {
         return gl_mod(pos, vec2<f32>(1.0));
     }
     let half_pixel = vec2<f32>(0.5) / max(image_pixels, vec2<f32>(1.0));
@@ -123,7 +127,7 @@ fn get_fit_image_coord(pos: vec2<f32>, fit: f32, image_pixels: vec2<f32>) -> vec
 
 // 0 outside the image when one image fills the polygon (contain, none, scale-down).
 fn get_fit_image_alpha(pos: vec2<f32>, fit: f32) -> f32 {
-    if (fit < 1.5) {
+    if (fit < 1.5 || fit > 7.5) {
         return 1.0;
     }
     return step(0.0, pos.x) * step(0.0, pos.y) * step(pos.x, 1.0) * step(pos.y, 1.0);

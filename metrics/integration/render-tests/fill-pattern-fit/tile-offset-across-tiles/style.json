@@ -1,0 +1,147 @@
+{
+  "version": 8,
+  "metadata": {
+    "test": {
+      "width": 256,
+      "height": 160,
+      "pixelRatio": 1,
+      "operations": [
+        [
+          "addImage",
+          "rocket",
+          "./image/rocket.png"
+        ],
+        [
+          "addLayer",
+          {
+            "id": "fill",
+            "type": "fill",
+            "source": "geojson",
+            "paint": {
+              "fill-antialias": false,
+              "fill-pattern": "rocket",
+              "fill-pattern-fit": "tile",
+              "fill-pattern-bounds": [
+                "semiliteral",
+                [
+                  [
+                    "number",
+                    [
+                      "get",
+                      "w"
+                    ]
+                  ],
+                  [
+                    "number",
+                    [
+                      "get",
+                      "s"
+                    ]
+                  ],
+                  [
+                    "number",
+                    [
+                      "get",
+                      "e"
+                    ]
+                  ],
+                  [
+                    "number",
+                    [
+                      "get",
+                      "n"
+                    ]
+                  ]
+                ]
+              ],
+              "fill-pattern-offset": [
+                "semiliteral",
+                [
+                  [
+                    "number",
+                    [
+                      "get",
+                      "ox"
+                    ]
+                  ],
+                  [
+                    "number",
+                    [
+                      "get",
+                      "oy"
+                    ]
+                  ]
+                ]
+              ]
+            }
+          }
+        ],
+        [
+          "wait"
+        ]
+      ]
+    }
+  },
+  "center": [
+    0,
+    0
+  ],
+  "zoom": 6.3,
+  "sources": {
+    "geojson": {
+      "type": "geojson",
+      "data": {
+        "type": "FeatureCollection",
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "w": -1.2,
+              "s": -0.8,
+              "e": 1.2,
+              "n": 0.8,
+              "ox": 0.3,
+              "oy": -0.2
+            },
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    -1.2,
+                    -0.8
+                  ],
+                  [
+                    -1.2,
+                    0.8
+                  ],
+                  [
+                    1.2,
+                    0.8
+                  ],
+                  [
+                    1.2,
+                    -0.8
+                  ],
+                  [
+                    -1.2,
+                    -0.8
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "white"
+      }
+    }
+  ]
+}
