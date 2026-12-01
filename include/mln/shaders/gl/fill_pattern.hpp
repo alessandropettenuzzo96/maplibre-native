@@ -142,8 +142,8 @@ layout (std140) uniform FillEvaluatedPropsUBO {
 
 uniform sampler2D u_image;
 
-in vec2 v_pos_a;
-in vec2 v_pos_b;
+in highp vec2 v_pos_a;
+in highp vec2 v_pos_b;
 in float v_fit;
 
 #ifndef HAS_UNIFORM_u_color
@@ -173,21 +173,21 @@ highp vec4 pattern_from = u_pattern_from;
 highp vec4 pattern_to = u_pattern_to;
 #endif
 
-    vec2 pattern_tl_a = pattern_from.xy;
-    vec2 pattern_br_a = pattern_from.zw;
-    vec2 pattern_tl_b = pattern_to.xy;
-    vec2 pattern_br_b = pattern_to.zw;
+    highp vec2 pattern_tl_a = pattern_from.xy;
+    highp vec2 pattern_br_a = pattern_from.zw;
+    highp vec2 pattern_tl_b = pattern_to.xy;
+    highp vec2 pattern_br_b = pattern_to.zw;
 
     if (u_texsize.x < 1.0 || u_texsize.y < 1.0) {
         discard;
     }
 
-    vec2 imagecoord = get_fit_image_coord(v_pos_a, v_fit, pattern_br_a - pattern_tl_a);
-    vec2 pos = mix(pattern_tl_a / u_texsize, pattern_br_a / u_texsize, imagecoord);
+    highp vec2 imagecoord = get_fit_image_coord(v_pos_a, v_fit, pattern_br_a - pattern_tl_a);
+    highp vec2 pos = mix(pattern_tl_a / u_texsize, pattern_br_a / u_texsize, imagecoord);
     vec4 color1 = texture(u_image, pos) * get_fit_image_alpha(v_pos_a, v_fit);
 
-    vec2 imagecoord_b = get_fit_image_coord(v_pos_b, v_fit, pattern_br_b - pattern_tl_b);
-    vec2 pos2 = mix(pattern_tl_b / u_texsize, pattern_br_b / u_texsize, imagecoord_b);
+    highp vec2 imagecoord_b = get_fit_image_coord(v_pos_b, v_fit, pattern_br_b - pattern_tl_b);
+    highp vec2 pos2 = mix(pattern_tl_b / u_texsize, pattern_br_b / u_texsize, imagecoord_b);
     vec4 color2 = texture(u_image, pos2) * get_fit_image_alpha(v_pos_b, v_fit);
 
     if (u_sdf > 0.5) {
