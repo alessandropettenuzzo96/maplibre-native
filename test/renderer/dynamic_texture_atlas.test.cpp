@@ -78,3 +78,25 @@ TEST_F(DynamicTextureAtlasTest, ReleasedRevisionGetsSameAllocation) {
 
     EXPECT_EQ(releasedId, uploadPattern(image).textureHandles.at(0).getId());
 }
+
+// Shelves are filled one after another: in the order of a hash map, the same
+// images could need a texture twice as large.
+TEST_F(DynamicTextureAtlasTest, PlacesTheTallestImagesFirst) {
+    ImageMap patterns;
+    for (const uint32_t side : {40u, 100u, 60u, 100u, 40u, 60u, 100u, 40u}) {
+        const auto image = makeImage("pattern-" + std::to_string(patterns.size()), false, {side, side});
+        patterns.emplace(image->id, image);
+    }
+    const auto icon = makeImage("icon", false);
+    atlases.push_back(dynTexAtlas.uploadIconsAndPatterns({{icon->id, icon}}, patterns, {}));
+    const auto& imageAtlas = atlases.back();
+
+    ASSERT_EQ(patterns.size(), imageAtlas.patternPositions.size());
+    for (const auto& [idA, a] : imageAtlas.patternPositions) {
+        for (const auto& [idB, b] : imageAtlas.patternPositions) {
+            if (a.paddedRect.h > b.paddedRect.h) {
+                EXPECT_LE(a.paddedRect.y, b.paddedRect.y) << idA << " and " << idB;
+            }
+        }
+    }
+}

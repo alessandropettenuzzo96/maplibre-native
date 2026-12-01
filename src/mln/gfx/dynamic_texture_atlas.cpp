@@ -3,6 +3,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <tuple>
+#include <vector>
 
 namespace mln {
 namespace gfx {
@@ -149,6 +151,27 @@ GlyphAtlas DynamicTextureAtlas::uploadGlyphs(const GlyphMap& glyphs) {
     return glyphAtlas;
 }
 
+namespace {
+
+/// The tallest images first, then the widest. The packer fills one shelf after
+/// another: in the order of a hash map a mix of sizes can need a texture twice
+/// as large, and another one on every run.
+std::vector<Immutable<style::Image::Impl>> sortedBySize(const ImageMap& images) {
+    std::vector<Immutable<style::Image::Impl>> sorted;
+    sorted.reserve(images.size());
+    for (const auto& [id, image] : images) {
+        sorted.push_back(image);
+    }
+    std::sort(sorted.begin(), sorted.end(), [](const auto& a, const auto& b) {
+        const auto& sizeA = a->image.size;
+        const auto& sizeB = b->image.size;
+        return std::tie(sizeB.height, sizeB.width, a->id) < std::tie(sizeA.height, sizeA.width, b->id);
+    });
+    return sorted;
+}
+
+} // namespace
+
 ImageAtlas DynamicTextureAtlas::uploadIconsAndPatterns(const ImageMap& icons,
                                                        const ImageMap& patterns,
                                                        const ImageVersionMap& versionMap) {
@@ -175,6 +198,8 @@ ImageAtlas DynamicTextureAtlas::uploadIconsAndPatterns(const ImageMap& icons,
 
     iconsToUpload.reserve(icons.size());
     patternsToUpload.reserve(patterns.size());
+    const auto sortedIcons = sortedBySize(icons);
+    const auto sortedPatterns = sortedBySize(patterns);
     while (!imageAtlas.dynamicTexture) {
         if (dynTexIndex < dynamicTextures.size()) {
             imageAtlas.dynamicTexture = dynamicTextures[dynTexIndex++];
@@ -190,29 +215,26 @@ ImageAtlas DynamicTextureAtlas::uploadIconsAndPatterns(const ImageMap& icons,
         }
 
         bool hasSpace = true;
-        for (const auto& iconEntry : icons) {
-            const auto& icon = iconEntry.second;
-            int32_t uniqueId = imageAtlas.generateUniqueId(icon->id, icon->image.size);
-            const auto size = Size(icon->image.size.width + 2 * padding, icon->image.size.height + 2 * padding);
+        for (const auto& pattern : sortedPatterns) {
+            int32_t uniqueId = imageAtlas.generateUniqueId(pattern->id, pattern->image.size);
+            const auto size = Size(pattern->image.size.width + 2 * padding, pattern->image.size.height + 2 * padding);
             const auto& texHandle = imageAtlas.dynamicTexture->reserveSize(size, uniqueId);
             if (!texHandle) {
                 hasSpace = false;
                 break;
             }
-            iconsToUpload.emplace_back(std::make_pair(*texHandle, icon));
+            patternsToUpload.emplace_back(std::make_pair(*texHandle, pattern));
         }
         if (hasSpace) {
-            for (const auto& patternEntry : patterns) {
-                const auto& pattern = patternEntry.second;
-                int32_t uniqueId = imageAtlas.generateUniqueId(pattern->id, pattern->image.size);
-                const auto size = Size(pattern->image.size.width + 2 * padding,
-                                       pattern->image.size.height + 2 * padding);
+            for (const auto& icon : sortedIcons) {
+                int32_t uniqueId = imageAtlas.generateUniqueId(icon->id, icon->image.size);
+                const auto size = Size(icon->image.size.width + 2 * padding, icon->image.size.height + 2 * padding);
                 const auto& texHandle = imageAtlas.dynamicTexture->reserveSize(size, uniqueId);
                 if (!texHandle) {
                     hasSpace = false;
                     break;
                 }
-                patternsToUpload.emplace_back(std::make_pair(*texHandle, pattern));
+                iconsToUpload.emplace_back(std::make_pair(*texHandle, icon));
             }
         }
         if (!hasSpace) {
