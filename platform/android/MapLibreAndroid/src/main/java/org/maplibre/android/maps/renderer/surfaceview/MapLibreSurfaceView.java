@@ -40,6 +40,39 @@ public abstract class MapLibreSurfaceView extends SurfaceView implements Surface
     init();
   }
 
+  /**
+   * Keep the render thread, its EGL context and the native renderer when the
+   * view is detached from its window, and reuse them when it is attached again.
+   * The owner must then call {@link #release()} when the map is destroyed.
+   * Off by default: a detach ends the thread, as in GLSurfaceView.
+   *
+   * @param keep true to keep the render thread across detach and attach
+   */
+  public void setKeepRenderThreadOnDetach(boolean keep) {
+    keepRenderThreadOnDetach = keep;
+  }
+
+  /**
+   * Ends the render thread and releases the native renderer, as a detach does
+   * without {@link #setKeepRenderThreadOnDetach(boolean)}. Does nothing when
+   * that is off (the detach does it) and the second time.
+   */
+  public void release() {
+    if (!keepRenderThreadOnDetach || released) {
+      return;
+    }
+    released = true;
+    if (detachedListener != null) {
+      detachedListener.onSurfaceViewDetached();
+    }
+    if (renderThread != null && renderThread.isAlive()) {
+      renderThread.requestExitAndWait();
+    }
+  }
+
+  private boolean keepRenderThreadOnDetach;
+  private boolean released;
+
   private void init() {
     // Install a SurfaceHolder.Callback so we get notified when the
     // underlying surface is created and destroyed
@@ -230,7 +263,10 @@ public abstract class MapLibreSurfaceView extends SurfaceView implements Surface
   @Override
   protected void onAttachedToWindow() {
     super.onAttachedToWindow();
-    if (detached && (renderer != null)) {
+    // A render thread kept alive across the detach (see keepRenderThreadOnDetach)
+    // carries on with its GL context: only the surface is new.
+    boolean threadAlive = renderThread != null && renderThread.isAlive();
+    if (detached && (renderer != null) && !threadAlive) {
       MapRenderer.RenderingRefreshMode renderMode = MapRenderer.RenderingRefreshMode.WHEN_DIRTY;
       if (renderThread != null) {
         renderMode = renderThread.getRenderingRefreshMode();
@@ -246,6 +282,16 @@ public abstract class MapLibreSurfaceView extends SurfaceView implements Surface
 
   @Override
   protected void onDetachedFromWindow() {
+    if (keepRenderThreadOnDetach) {
+      // The view is moving to another window (Flutter's Virtual Display does
+      // this on every activity resume). The surface goes away through
+      // surfaceDestroyed(); the thread, its EGL context and the native
+      // renderer stay, so nothing has to be uploaded again. release() ends them,
+      // once, whether before or after the detach.
+      detached = true;
+      super.onDetachedFromWindow();
+      return;
+    }
     if (detachedListener != null) {
       detachedListener.onSurfaceViewDetached();
     }

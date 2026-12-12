@@ -55,6 +55,8 @@ public class SurfaceViewMapRenderer extends MapRenderer {
   @Override
   public void onDestroy() {
     super.onDestroy();
+    // Only does something when the view keeps its render thread on detach.
+    surfaceView.release();
   }
 
   @Override
