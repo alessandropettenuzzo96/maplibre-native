@@ -13,6 +13,13 @@ constexpr const uint16_t extraPadding = 1;
 constexpr const uint16_t padding = ImagePosition::padding + extraPadding;
 constexpr const Size startSize = {512, 512};
 constexpr const Size dummySize = {1, 1};
+/// A new texture for a set with patterns starts this large. Pattern images can
+/// be large (a whole picture per polygon): every set that did not fit the
+/// textures already made got a new one, doubling from 512 px, so the textures
+/// piled up, each with its own copy of the same pictures, until the device ran
+/// out of memory and whole tiles lost their patterns. One large texture keeps
+/// one copy of each picture, shared by every tile.
+constexpr const Size patternStartSize = {8192, 8192};
 
 namespace {
 Rect<uint16_t> rectWithoutExtraPadding(const Rect<uint16_t>& rect) {
@@ -192,7 +199,7 @@ ImageAtlas DynamicTextureAtlas::uploadIconsAndPatterns(const ImageMap& icons,
     }
 
     size_t dynTexIndex = 0;
-    Size dynTexSize = startSize;
+    Size dynTexSize = patterns.empty() ? startSize : patternStartSize;
     ImagesToUpload iconsToUpload;
     ImagesToUpload patternsToUpload;
 
