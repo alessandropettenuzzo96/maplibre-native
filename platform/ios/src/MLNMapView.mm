@@ -3183,6 +3183,14 @@ static void *windowScreenContext = &windowScreenContext;
   self.mbglMap.setPrefetchZoomDelta(prefetchesTiles ? mln::util::DEFAULT_PREFETCH_ZOOM_DELTA : 0);
 }
 
+- (void)setPrefetchZoomDelta:(NSUInteger)prefetchZoomDelta {
+  self.mbglMap.setPrefetchZoomDelta(static_cast<uint8_t>(MIN(prefetchZoomDelta, 255u)));
+}
+
+- (NSUInteger)prefetchZoomDelta {
+  return self.mbglMap.getPrefetchZoomDelta();
+}
+
 - (BOOL)prefetchesTiles {
   return self.mbglMap.getPrefetchZoomDelta() > 0 ? YES : NO;
 }

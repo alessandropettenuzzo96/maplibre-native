@@ -478,6 +478,13 @@ MLN_EXPORT
 @property (nonatomic, assign) BOOL prefetchesTiles;
 
 /**
+ How many zoom levels farther the map fetches tiles ahead, as a fallback while
+ the tiles of the current zoom load. `prefetchesTiles` sets it to the default
+ (4) or to 0.
+ */
+@property (nonatomic, assign) NSUInteger prefetchZoomDelta;
+
+/**
  A Boolean value indicating whether the map may cache tiles for different zoom levels or not.
 
  When this property is set to `YES`,  the map view consumes more memory and
