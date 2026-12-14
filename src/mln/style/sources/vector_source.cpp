@@ -15,12 +15,21 @@
 namespace mln {
 namespace style {
 
+namespace {
+uint16_t tileSizeOf(const variant<std::string, Tileset>& urlOrTileset) {
+    if (urlOrTileset.is<Tileset>()) {
+        return urlOrTileset.get<Tileset>().tileSize.value_or(util::tileSize_I);
+    }
+    return util::tileSize_I;
+}
+} // namespace
+
 VectorSource::VectorSource(std::string id,
                            variant<std::string, Tileset> urlOrTileset_,
                            std::optional<float> maxZoom_,
                            std::optional<float> minZoom_,
                            Tileset::VectorEncoding encoding_)
-    : TileSource(id, urlOrTileset_, util::tileSize_I, SourceType::Vector),
+    : TileSource(id, urlOrTileset_, tileSizeOf(urlOrTileset_), SourceType::Vector),
       maxZoom(std::move(maxZoom_)),
       minZoom(std::move(minZoom_)),
       encoding(encoding_) {}

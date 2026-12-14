@@ -27,7 +27,7 @@ void RenderVectorSource::updateInternal(const Tileset& tileset,
                        needsRelayout,
                        parameters,
                        *baseImpl,
-                       util::tileSize_I,
+                       tileset.tileSize.value_or(util::tileSize_I),
                        tileset.zoomRange,
                        tileset.bounds,
                        [&](const OverscaledTileID& tileID, TileObserver* observer_) -> std::unique_ptr<VectorTile> {

@@ -33,6 +33,9 @@ public:
     std::optional<RasterEncoding> rasterEncoding;
     std::optional<VectorEncoding> vectorEncoding;
     std::optional<LatLngBounds> bounds;
+    // Vector sources only: the size in pixels one tile is laid out for (512 by
+    // default). 256 draws tiles one zoom deeper than 512, 1024 one zoom shallower.
+    std::optional<uint16_t> tileSize;
 
     Tileset(std::vector<std::string> tiles_ = std::vector<std::string>(),
             Range<uint8_t> zoomRange_ = {0, util::DEFAULT_MAX_ZOOM},

@@ -84,6 +84,14 @@ mln::Tileset MLNTileSetFromTileURLTemplates(
                        @"MLNTileSourceOptionMaximumZoomLevel."];
   }
 
+  if (NSNumber *tileSize = options[MLNTileSourceOptionTileSize]) {
+    if (![tileSize isKindOfClass:[NSNumber class]]) {
+      [NSException raise:NSInvalidArgumentException
+                  format:@"MLNTileSourceOptionTileSize must be set to an NSNumber."];
+    }
+    tileSet.tileSize = static_cast<uint16_t>(round(tileSize.doubleValue));
+  }
+
   if (NSValue *coordinateBounds = options[MLNTileSourceOptionCoordinateBounds]) {
     if (![coordinateBounds isKindOfClass:[NSValue class]] &&
         strcmp(coordinateBounds.objCType, @encode(MLNCoordinateBounds)) == 0) {

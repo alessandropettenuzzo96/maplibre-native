@@ -88,6 +88,13 @@ class TileSet(val tilejson: String, vararg tiles: String) {
     @JvmField
     var maxZoom: Float? = null
 
+    /**
+     * Vector sources only. The size in pixels one tile is laid out for, 512 by default:
+     * 256 draws tiles one zoom deeper than 512, 1024 one zoom shallower.
+     */
+    @JvmField
+    var tileSize: Int? = null
+
     var bounds: Array<Float>? = null
         private set
     var center: Array<Float>? = null
@@ -295,6 +302,9 @@ class TileSet(val tilejson: String, vararg tiles: String) {
         }
         if (maxZoom != null) {
             result["maxzoom"] = maxZoom!!
+        }
+        if (tileSize != null) {
+            result["tileSize"] = tileSize!!.toFloat()
         }
         if (bounds != null) {
             result["bounds"] = bounds!!
